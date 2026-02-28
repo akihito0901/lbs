@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LBS | デジタル領域の最適解を、共に創る。</title>
+    <meta name="description" content="LBSは、Web制作からSEO対策、SNS運用まで、結果にコミットする実践的マーケティングを提供するプロフェッショナル集団です。">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lbs: {
+                            base: '#0a0a0a', // Deep Black
+                            surface: '#171717', // Dark Gray
+                            red: '#dc2626', // Premium Red (Tailwind Red 600)
+                            crimson: '#991b1b', // Darker Red for gradients
+                            gold: '#d97706', // Accent
+                            text: '#f3f4f6', // Light Gray text
+                            muted: '#9ca3af', // Muted text
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        heading: ['"Shippori Mincho"', 'serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #f3f4f6;
+        }
+
+        /* Smooth scrolling and animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover effects specifically wrapped in media query for hover-supported devices (PCs) */
+        @media (hover: hover) {
+            .hover-glow:hover {
+                box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+                transform: translateY(-5px);
+            }
+
+            .hover-scale:hover {
+                transform: scale(1.05);
+            }
+
+            .group:hover .group-hover-red {
+                color: #dc2626;
+            }
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(23, 23, 23, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .accent-glow {
+            text-shadow: 0 0 10px rgba(220, 38, 38, 0.6);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased overflow-x-hidden selection:bg-lbs-red selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass-panel border-b border-white/10" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-heading font-black text-2xl tracking-widest text-white">LBS</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about"
+                        class="text-sm font-medium text-lbs-text hover:text-lbs-red transition-colors tracking-widest">ABOUT</a>
+                    <a href="#services"
+                        class="text-sm font-medium text-lbs-text hover:text-lbs-red transition-colors tracking-widest">SERVICES</a>
+                    <a href="#contact"
+                        class="bg-lbs-red text-white px-6 py-2.5 text-sm font-bold tracking-widest hover:bg-red-500 transition-colors shadow-[0_0_15px_rgba(220,38,38,0.3)]">
+                        CONTACT
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Video/Image -->
+        <div class="absolute inset-0 w-full h-full z-0">
+            <video autoplay muted loop playsinline class="object-cover w-full h-full opacity-40">
+                <source src="assets/bg-movie.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-b from-lbs-base/80 via-lbs-base/50 to-lbs-base z-10"></div>
+            <!-- Red accent gradient overlay -->
+            <div class="absolute inset-0 bg-gradient-radial from-lbs-red/10 to-transparent z-10"></div>
+        </div>
+
+        <div class="relative z-20 text-center px-4 w-full max-w-5xl mx-auto">
+            <span class="block text-lbs-red font-bold tracking-[0.3em] text-sm md:text-base mb-6 fade-in-up">DIGITAL
+                MARKETING & WEB PRODUCTION</span>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-heading font-black tracking-widest leading-tight text-white fade-in-up"
+                style="transition-delay: 200ms;">
+                <span class="block mb-2">デジタル領域の</span>
+                <span
+                    class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-lbs-red to-lbs-crimson">最適解を</span>
+                <span class="block mt-2">共に創る。</span>
+            </h1>
+            <p class="mt-8 text-lbs-muted text-sm md:text-lg tracking-widest leading-relaxed fade-in-up"
+                style="transition-delay: 400ms;">
+                単なる「制作」ではなく、<br class="md:hidden">圧倒的な「成果」にコミットする。<br>
+                最先端の技術と実践的マーケティングで貴社の事業を加速させます。
+            </p>
+
+            <div class="mt-12 fade-in-up" style="transition-delay: 600ms;">
+                <a href="#services"
+                    class="inline-flex items-center justify-center w-14 h-14 rounded-full border border-white/20 text-white hover:border-lbs-red hover:text-lbs-red transition-colors animate-bounce">
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 md:py-32 relative">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="fade-in-up order-2 md:order-1">
+                    <h2 class="text-3xl md:text-5xl font-heading font-black mb-6 tracking-wider">
+                        <span class="text-lbs-red text-lg md:text-xl block mb-2 tracking-[0.2em]">REPRESENTATIVE</span>
+                        マーケター視点の<br>Web戦略
+                    </h2>
+                    <div class="w-16 h-1 bg-lbs-red mb-8"></div>
+                    <div class="space-y-6 text-lbs-text leading-relaxed font-light">
+                        <p>
+                            LBS代表の山﨑明仁です。<br>
+                            私たちは単に「綺麗なホームページ」を作る会社ではありません。
+                        </p>
+                        <p>
+                            私自身が現役のマーケターとして、Instagram（フォロワー3.3万人）、TikTok（フォロワー2.2万人）を運用し、最前線で「集客のリアル」を体感してきました。<br>
+                            SEOで検索1位を量産し、自社サービスを成長させてきたノウハウが私たちにはあります。
+                        </p>
+                        <p class="font-medium">
+                            <span class="text-lbs-red">「作って終わり」ではなく「結果を出す」まで。</span><br>
+                            貴社のビジネスを真の意味でスケールさせるパートナーとして、Web制作からSNS運用まで総合的なソリューションを提供します。
+                        </p>
+                    </div>
+                    <div class="mt-10 flex items-center gap-6">
+                        <div class="text-center">
+                            <p class="text-lbs-red font-black text-2xl md:text-3xl font-sans">3.3<span
+                                    class="text-sm text-lbs-muted font-normal ml-1">万</span></p>
+                            <p class="text-[10px] tracking-widest text-lbs-muted mt-1 uppercase">Instagram</p>
+                        </div>
+                        <div class="w-px h-10 bg-white/10"></div>
+                        <div class="text-center">
+                            <p class="text-lbs-red font-black text-2xl md:text-3xl font-sans">2.2<span
+                                    class="text-sm text-lbs-muted font-normal ml-1">万</span></p>
+                            <p class="text-[10px] tracking-widest text-lbs-muted mt-1 uppercase">TikTok</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative fade-in-up order-1 md:order-2 flex justify-center">
+                    <div class="absolute inset-0 bg-lbs-red/10 rounded-full blur-[80px] -z-10 w-3/4 h-3/4 m-auto"></div>
+                    <img src="akihito-profile.png" alt="Yamasaki Akihito"
+                        class="relative z-10 w-full max-w-[300px] md:max-w-md drop-shadow-[0_20px_30px_rgba(0,0,0,0.8)] filter contrast-125">
+
+                    <!-- Decorative Elements -->
+                    <div
+                        class="absolute -bottom-6 -left-6 glass-panel p-4 md:p-6 rounded-lg z-20 border-l-2 border-lbs-red">
+                        <p class="text-[10px] md:text-xs text-lbs-red tracking-widest font-bold mb-1">代表 / マーケター</p>
+                        <p class="text-xl md:text-2xl font-heading font-black text-white">山﨑 明仁</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 md:py-32 bg-lbs-surface relative overflow-hidden">
+        <!-- Abstract BG elements -->
+        <div class="absolute top-1/4 right-0 w-96 h-96 bg-lbs-red/5 rounded-full blur-[100px] pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 md:mb-24 fade-in-up">
+                <span class="text-lbs-red text-sm font-bold tracking-[0.3em] mb-2 block uppercase">Our Business</span>
+                <h2 class="text-3xl md:text-5xl font-heading font-black tracking-widest">事業内容</h2>
+                <div class="w-12 h-1 bg-lbs-red mx-auto mt-6"></div>
+            </div>
+
+            <div class="space-y-12 md:space-y-24">
+
+                <!-- Service 1: WEB-CRAFT -->
+                <div class="grid md:grid-cols-12 gap-8 items-center fade-in-up group">
+                    <div class="md:col-span-5 relative transition-transform duration-500 hover-scale">
+                        <div
+                            class="absolute inset-0 bg-lbs-red/20 blur-2xl rounded-full -z-10 group-hover:bg-lbs-red/30 transition-colors">
+                        </div>
+                        <img src="assets/hero-team2.png" alt="Web Production"
+                            class="w-full h-auto rounded-lg shadow-2xl">
+                    </div>
+                    <div class="md:col-span-1 hidden md:block"></div>
+                    <div
+                        class="md:col-span-6 glass-panel p-8 md:p-12 rounded-2xl relative overflow-hidden transition-all duration-300 hover-glow">
+                        <div class="absolute top-0 right-0 p-6 opacity-10">
+                            <span class="text-8xl font-black italic">01</span>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-heading font-black mb-4 flex items-center gap-3">
+                            <span class="w-2 h-8 bg-lbs-red block"></span>
+                            HP制作事業 <span class="text-lg font-sans font-bold text-lbs-muted ml-2">WEB-CRAFT</span>
+                        </h3>
+                        <p class="text-lbs-text/80 mb-6 leading-relaxed">
+                            初期費用0円・月額4,900円から始められる、高品質・サブスク型のWeb制作サービス。最新のAI技術とマーケティング知見を組み合わせ、圧倒的な表示速度とSEO対策を備えた「集客できるホームページ」を提供します。
+                        </p>
+                        <a href="web-craft.html"
+                            class="inline-flex items-center text-sm font-bold text-lbs-red hover:text-white transition-colors group-hover:translate-x-2 duration-300">
+                            WEB-CRAFT特設サイトへ <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2: Note Writing -->
+                <div class="grid md:grid-cols-12 gap-8 items-center fade-in-up group">
+                    <div
+                        class="md:col-span-6 md:order-1 order-2 glass-panel p-8 md:p-12 rounded-2xl relative overflow-hidden transition-all duration-300 hover-glow">
+                        <div class="absolute top-0 left-0 p-6 opacity-10">
+                            <span class="text-8xl font-black italic">02</span>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-heading font-black mb-4 flex items-center gap-3">
+                            <span class="w-2 h-8 bg-lbs-red block"></span>
+                            note執筆代行事業
+                        </h3>
+                        <p class="text-lbs-text/80 mb-6 leading-relaxed">
+                            激戦区キーワードでGoogle検索1位を量産してきたSEOスキルと、読者を惹きつけるコピーライティング技術を活用。あなたのビジネスや専門知識を魅力的な記事として言語化し、潜在顧客へ確実に届けるコンテンツ資産を構築します。
+                        </p>
+                    </div>
+                    <div class="md:col-span-1 hidden md:block order-2"></div>
+                    <div
+                        class="md:col-span-5 md:order-3 order-1 relative transition-transform duration-500 hover-scale">
+                        <div
+                            class="glass-panel aspect-video rounded-lg flex flex-col items-center justify-center p-8 text-center border-t border-lbs-red/30">
+                            <i class="fas fa-pen-nib text-5xl text-lbs-red mb-4"></i>
+                            <p class="font-heading font-black text-xl tracking-widest">SEO × COPYWRITING</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3: SNS Consulting -->
+                <div class="grid md:grid-cols-12 gap-8 items-center fade-in-up group">
+                    <div class="md:col-span-5 relative transition-transform duration-500 hover-scale">
+                        <div
+                            class="glass-panel aspect-video rounded-lg flex flex-col items-center justify-center p-8 text-center border-t border-lbs-red/30">
+                            <div class="flex gap-6 mb-4">
+                                <i class="fab fa-instagram text-5xl text-lbs-red"></i>
+                                <i class="fab fa-tiktok text-5xl text-white"></i>
+                            </div>
+                            <p class="font-heading font-black text-xl tracking-widest">SOCIAL MEDIA MARKETING</p>
+                        </div>
+                    </div>
+                    <div class="md:col-span-1 hidden md:block"></div>
+                    <div
+                        class="md:col-span-6 glass-panel p-8 md:p-12 rounded-2xl relative overflow-hidden transition-all duration-300 hover-glow">
+                        <div class="absolute top-0 right-0 p-6 opacity-10">
+                            <span class="text-8xl font-black italic">03</span>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-heading font-black mb-4 flex items-center gap-3">
+                            <span class="w-2 h-8 bg-lbs-red block"></span>
+                            SNS運用アドバイス事業
+                        </h3>
+                        <p class="text-lbs-text/80 mb-6 leading-relaxed">
+                            Instagramフォロワー3.3万人、TikTok2.2万人の自社アカウントを育て上げた実践的なノウハウを提供。「ただ更新するだけ」の運用から脱却し、認知拡大から実際の売上・集客に直結する戦略的なSNSアカウント構築をサポートします。
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-lbs-red/10"></div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-2xl max-h-[500px] bg-lbs-red/20 blur-[120px] rounded-full -z-10">
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10 fade-in-up">
+            <h2 class="text-3xl md:text-5xl font-heading font-black mb-6 tracking-widest">ビジネスを、次の次元へ。</h2>
+            <p class="text-white/80 mb-10 text-sm md:text-base leading-relaxed max-w-2xl mx-auto">
+                Webサイト制作、コンテンツ作成、SNS運用まで。<br>
+                結果にこだわるLBSにご相談ください。まずは無料でお話を伺います。
+            </p>
+
+            <a href="#"
+                class="inline-flex items-center justify-center bg-lbs-red text-white font-bold text-lg px-10 py-4 tracking-widest hover:bg-white hover:text-lbs-red transition-colors duration-300 shadow-[0_0_30px_rgba(220,38,38,0.5)] group relative overflow-hidden">
+                <span class="relative z-10 flex items-center">
+                    無料相談・お問い合わせ <i
+                        class="fas fa-chevron-right ml-3 text-sm group-hover:translate-x-1 transition-transform"></i>
+                </span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+            <div class="mb-6 text-center">
+                <span class="font-heading font-black text-3xl tracking-widest text-white block mb-2">LBS</span>
+                <p class="text-lbs-muted text-[10px] sm:text-xs tracking-widest">DIGITAL MARKETING & WEB PRODUCTION</p>
+            </div>
+            <div class="flex space-x-6 mb-8">
+                <a href="#" class="text-lbs-muted hover:text-white transition-colors"><i
+                        class="fab fa-instagram text-xl"></i></a>
+                <a href="#" class="text-lbs-muted hover:text-white transition-colors"><i
+                        class="fab fa-tiktok text-xl"></i></a>
+            </div>
+            <div class="text-lbs-muted text-[10px] sm:text-xs tracking-wider">
+                &copy; 2026 LBS. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Scroll Animation Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Navbar blur effect on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('glass-panel');
+                nav.classList.remove('bg-transparent', 'border-transparent');
+                nav.classList.add('border-white/10');
+            } else {
+                nav.classList.remove('glass-panel', 'border-white/10');
+                nav.classList.add('bg-transparent', 'border-transparent');
+            }
+        });
+    </script>
+</body>
+
+</html>
